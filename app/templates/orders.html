@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}My orders | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="content-wrap page-section">
+    <div class="page-heading">
+        <p class="eyebrow">Your order history</p>
+        <h1>My orders</h1>
+        <p>Review your past orders and follow their latest status.</p>
+    </div>
+
+    {% if orders %}
+        <div class="order-list">
+            {% for order in orders %}
+                <article class="order-card">
+                    <div class="order-card-heading">
+                        <div>
+                            <p class="order-number">Order {{ order.order_number }}</p>
+                            <p class="order-date">{{ order.created_at.strftime("%d %b %Y, %I:%M %p") }}</p>
+                        </div>
+                        <span class="status-badge status-{{ order.status|lower|replace(' ', '-') }}">{{ order.status }}</span>
+                    </div>
+                    <div class="order-card-summary">
+                        <span>{{ order.details|length }} dish{% if order.details|length != 1 %}es{% endif %}</span>
+                        <strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(order.total_amount) }}</strong>
+                    </div>
+                    <a class="button button-secondary" href="{{ url_for('orders.track_order', order_id=order.id) }}">Track order</a>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>No orders yet</h2>
+            <p>Your placed orders will appear here.</p>
+            <a class="button button-primary" href="{{ url_for('main.menu') }}">Explore the menu</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

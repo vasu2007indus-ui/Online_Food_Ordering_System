@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="title">
+  <title id="title">Illustration of a mango lassi drink</title>
+  <rect width="600" height="400" fill="#f3ead7"/>
+  <ellipse cx="302" cy="326" rx="133" ry="20" fill="#d8cbb6"/>
+  <path d="M218 98h168l-19 221q-3 21-23 21h-82q-21 0-23-21Z" fill="#fffdf8" stroke="#d3c7b5" stroke-width="8"/>
+  <path d="M229 142h146l-14 171q-2 12-15 12h-87q-14 0-15-13Z" fill="#efb949"/>
+  <path d="m278 65 36 151" stroke="#9b5638" stroke-width="13" stroke-linecap="round"/>
+  <path d="M254 178q57-40 112 0M249 220q66-37 111 2" fill="none" stroke="#f8d77f" stroke-width="8" opacity=".8"/>
+  <path d="M405 240q43-43 54 1 4 36-49 57-28-25-5-58Z" fill="#e9a934"/>
+  <path d="M408 237q27-29 48-15" fill="none" stroke="#6b8d49" stroke-width="9" stroke-linecap="round"/>
+</svg>

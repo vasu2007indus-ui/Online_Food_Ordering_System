@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Your cart | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="content-wrap page-section">
+    <div class="page-heading">
+        <p class="eyebrow">Your selections</p>
+        <h1>Shopping cart</h1>
+        <p>Review your dishes and adjust quantities before checkout.</p>
+    </div>
+
+    {% if cart_items %}
+        <div class="cart-layout">
+            <div class="cart-items">
+                {% for item in cart_items %}
+                    <article class="cart-item">
+                        {% if item.food_item.image_url and item.food_item.image_url.startswith("http") %}
+                            {% set image_src = item.food_item.image_url %}
+                        {% else %}
+                            {% set image_src = url_for('static', filename=item.food_item.image_url or 'images/food-default.svg') %}
+                        {% endif %}
+                        <img class="cart-item-image" src="{{ image_src }}" alt="{{ item.food_item.name }}">
+                        <div class="cart-item-info">
+                            <h2><a href="{{ url_for('main.food_detail', food_id=item.food_item.id) }}">{{ item.food_item.name }}</a></h2>
+                            <p>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(item.food_item.price) }} each</p>
+                            {% if item.food_item.is_available %}
+                                <form class="cart-update-form" method="post" action="{{ url_for('cart.update_cart_item', cart_item_id=item.id) }}">
+                                    {{ cart_quantity_form.hidden_tag() }}
+                                    <label for="cart-quantity-{{ item.id }}">Quantity</label>
+                                    <input id="cart-quantity-{{ item.id }}" name="quantity" type="number" value="{{ item.quantity }}" min="1" max="{{ max_quantity }}" step="1" required>
+                                    <button class="button button-secondary" type="submit">Update</button>
+                                </form>
+                            {% else %}
+                                <p class="unavailable-message">This dish is currently unavailable. Remove it to continue.</p>
+                            {% endif %}
+                        </div>
+                        <div class="cart-item-actions">
+                            <strong class="cart-line-total">
+                                {% if item.food_item.is_available %}
+                                    {{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(item.food_item.price * item.quantity) }}
+                                {% else %}
+                                    Not available
+                                {% endif %}
+                            </strong>
+                            <form method="post" action="{{ url_for('cart.remove_cart_item', cart_item_id=item.id) }}">
+                                {{ cart_quantity_form.hidden_tag() }}
+                                <button class="remove-button" type="submit">Remove</button>
+                            </form>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+
+            <aside class="cart-summary">
+                <h2>Order summary</h2>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(subtotal) }}</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery fee</span>
+                    <strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(delivery_fee) }}</strong>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Estimated total</span>
+                    <strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(estimated_total) }}</strong>
+                </div>
+                {% if has_unavailable_items %}
+                    <p class="summary-note unavailable-message">Remove unavailable dishes before checkout.</p>
+                {% else %}
+                    <p class="summary-note">Payment method: Cash on Delivery.</p>
+                    <a class="button button-primary button-full" href="{{ url_for('orders.checkout') }}">Proceed to checkout</a>
+                {% endif %}
+                <a class="button button-secondary button-full" href="{{ url_for('main.menu') }}">Continue shopping</a>
+            </aside>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>Your cart is empty</h2>
+            <p>Browse the menu and add a dish you love.</p>
+            <a class="button button-primary" href="{{ url_for('main.menu') }}">Explore the menu</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}About us | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="info-page content-wrap">
+    <div class="info-intro">
+        <p class="eyebrow">Our story</p>
+        <h1>Good food should feel easy to find and lovely to share.</h1>
+        <p>
+            Saffron &amp; Sage brings the menu, ordering, and delivery updates
+            together in one simple place. Browse the dishes, choose what suits
+            you, and follow your order from confirmation to delivery.
+        </p>
+    </div>
+    <div class="info-cards">
+        <article class="info-card">
+            <span class="info-card-number" aria-hidden="true">01</span>
+            <h2>Thoughtful choices</h2>
+            <p>Explore dishes across familiar categories and find details and prices before you order.</p>
+        </article>
+        <article class="info-card">
+            <span class="info-card-number" aria-hidden="true">02</span>
+            <h2>Clear updates</h2>
+            <p>Check your order history and see its current preparation and delivery status.</p>
+        </article>
+        <article class="info-card">
+            <span class="info-card-number" aria-hidden="true">03</span>
+            <h2>Here to help</h2>
+            <p>Send a message through our contact page and the restaurant team can follow up.</p>
+        </article>
+    </div>
+    <a class="button button-primary" href="{{ url_for('main.menu') }}">Explore the menu</a>
+</section>
+{% endblock %}

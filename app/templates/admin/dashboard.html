@@ -1,0 +1,77 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Admin dashboard | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="admin-page">
+    <div class="admin-page-heading">
+        <div>
+            <p class="eyebrow">Restaurant management</p>
+            <h1>Dashboard</h1>
+            <p>Manage your menu and keep the restaurant information up to date.</p>
+        </div>
+        <a class="button button-primary" href="{{ url_for('admin.create_food') }}">Add food item</a>
+    </div>
+
+    <div class="admin-stats admin-dashboard-stats">
+        <article class="admin-stat">
+            <span>Available food items</span>
+            <strong>{{ food_count }}</strong>
+        </article>
+        <article class="admin-stat">
+            <span>Customers</span>
+            <strong>{{ customer_count }}</strong>
+        </article>
+        <article class="admin-stat">
+            <span>Total orders</span>
+            <strong>{{ order_count }}</strong>
+        </article>
+        <article class="admin-stat">
+            <span>Pending orders</span>
+            <strong>{{ pending_count }}</strong>
+        </article>
+        <article class="admin-stat">
+            <span>Unread contact messages</span>
+            <strong>{{ unread_message_count }}</strong>
+        </article>
+    </div>
+
+    <div class="admin-shortcuts">
+        <a class="admin-shortcut" href="{{ url_for('admin.food_list') }}">
+            <span class="admin-shortcut-icon" aria-hidden="true">01</span>
+            <span><strong>Manage food items</strong><small>Add, edit, or remove menu items.</small></span>
+            <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="admin-shortcut" href="{{ url_for('admin.category_list') }}">
+            <span class="admin-shortcut-icon" aria-hidden="true">02</span>
+            <span><strong>Manage categories</strong><small>Organize dishes for customers.</small></span>
+            <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="admin-shortcut" href="{{ url_for('admin.customer_list') }}">
+            <span class="admin-shortcut-icon" aria-hidden="true">03</span>
+            <span><strong>Manage customers</strong><small>Review accounts and access status.</small></span>
+            <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="admin-shortcut" href="{{ url_for('admin.order_list') }}">
+            <span class="admin-shortcut-icon" aria-hidden="true">04</span>
+            <span><strong>Manage orders</strong><small>Update preparation and delivery status.</small></span>
+            <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="admin-shortcut" href="{{ url_for('admin.payment_list') }}">
+            <span class="admin-shortcut-icon" aria-hidden="true">05</span>
+            <span><strong>Payment details</strong><small>Review and update payment records.</small></span>
+            <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="admin-shortcut" href="{{ url_for('admin.sales_report') }}">
+            <span class="admin-shortcut-icon" aria-hidden="true">06</span>
+            <span><strong>Sales reports</strong><small>Review delivered sales and popular dishes.</small></span>
+            <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="admin-shortcut" href="{{ url_for('admin.message_list') }}">
+            <span class="admin-shortcut-icon" aria-hidden="true">07</span>
+            <span><strong>Contact messages</strong><small>Read customer questions and follow up.</small></span>
+            <span aria-hidden="true">&rarr;</span>
+        </a>
+    </div>
+</section>
+{% endblock %}

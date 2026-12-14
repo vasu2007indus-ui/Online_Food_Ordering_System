@@ -1,0 +1,79 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Sales reports | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="admin-page">
+    <div class="admin-page-heading">
+        <div>
+            <p class="eyebrow">Business overview</p>
+            <h1>Sales reports</h1>
+            <p>Sales include delivered orders. Collected payments include paid, delivered orders.</p>
+        </div>
+    </div>
+
+    <div class="admin-stats report-stats">
+        <article class="admin-stat">
+            <span>Delivered sales (all time)</span>
+            <strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(delivered_revenue) }}</strong>
+        </article>
+        <article class="admin-stat">
+            <span>Delivered orders</span>
+            <strong>{{ delivered_count }}</strong>
+        </article>
+        <article class="admin-stat">
+            <span>Delivered sales (last 30 days)</span>
+            <strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(recent_revenue) }}</strong>
+        </article>
+        <article class="admin-stat">
+            <span>Collected payments</span>
+            <strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(collected_payments) }}</strong>
+        </article>
+    </div>
+
+    <div class="report-grid">
+        <section class="admin-detail-card">
+            <h2>Daily delivered sales · last 30 days</h2>
+            {% if sales_by_day %}
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead><tr><th scope="col">Date</th><th scope="col">Orders</th><th scope="col">Sales</th></tr></thead>
+                        <tbody>
+                            {% for day in sales_by_day %}
+                                <tr>
+                                    <td>{{ day.sale_date }}</td>
+                                    <td>{{ day.orders }}</td>
+                                    <td>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(day.revenue) }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="muted">There are no delivered sales in the last 30 days.</p>
+            {% endif %}
+        </section>
+        <section class="admin-detail-card">
+            <h2>Top dishes · last 30 days</h2>
+            {% if top_food_items %}
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead><tr><th scope="col">Dish</th><th scope="col">Sold</th><th scope="col">Sales</th></tr></thead>
+                        <tbody>
+                            {% for item in top_food_items %}
+                                <tr>
+                                    <td>{{ item.food_name }}</td>
+                                    <td>{{ item.quantity }}</td>
+                                    <td>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(item.revenue) }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="muted">Top dishes will appear after delivered orders are recorded.</p>
+            {% endif %}
+        </section>
+    </div>
+</section>
+{% endblock %}

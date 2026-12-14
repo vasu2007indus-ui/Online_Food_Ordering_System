@@ -1,0 +1,57 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Payment details | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="admin-page">
+    <div class="admin-page-heading">
+        <div>
+            <p class="eyebrow">Payment records</p>
+            <h1>Payments</h1>
+            <p>Update payment status after confirming the payment was received.</p>
+        </div>
+    </div>
+
+    {% if payments %}
+        <div class="admin-table-wrap payment-table-wrap">
+            <table class="admin-table payment-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Order</th>
+                        <th scope="col">Customer</th>
+                        <th scope="col">Method</th>
+                        <th scope="col">Amount</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Update status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for payment in payments %}
+                        <tr>
+                            <td data-label="Order"><a href="{{ url_for('admin.order_detail', order_id=payment.order.id) }}">{{ payment.order.order_number }}</a></td>
+                            <td data-label="Customer">{{ payment.order.user.full_name }}<small>{{ payment.order.user.email }}</small></td>
+                            <td data-label="Method">{{ payment.method }}</td>
+                            <td data-label="Amount">{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(payment.amount) }}</td>
+                            <td data-label="Status"><span class="status-badge payment-status-{{ payment.status|lower }}">{{ payment.status }}</span></td>
+                            <td data-label="Update status">
+                                <form class="payment-status-form" method="post" action="{{ url_for('admin.update_payment_status', payment_id=payment.id) }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <label class="sr-only" for="payment-status-{{ payment.id }}">Payment status</label>
+                                    <select id="payment-status-{{ payment.id }}" name="status">
+                                        {% for status in statuses %}
+                                            <option value="{{ status }}" {% if payment.status == status %}selected{% endif %}>{{ status }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    <button class="button button-secondary" type="submit">Save</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state"><h2>No payment records</h2><p>Payment details will appear after a customer places an order.</p></div>
+    {% endif %}
+</section>
+{% endblock %}

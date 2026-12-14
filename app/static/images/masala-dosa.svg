@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="title">
+  <title id="title">Illustration of masala dosa with chutney</title>
+  <rect width="600" height="400" fill="#f4eadb"/>
+  <ellipse cx="300" cy="214" rx="220" ry="148" fill="#fffdf8"/>
+  <ellipse cx="300" cy="214" rx="185" ry="119" fill="#eacb8d"/>
+  <path d="M165 270 402 132q16-9 22 8l-72 137q-5 10-17 9l-163-2q-15 0-7-14Z" fill="#d99137" stroke="#b86925" stroke-width="8"/>
+  <path d="m193 257 185-107M219 276l172-99" stroke="#f4d28d" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="153" cy="118" r="36" fill="#85a65b"/>
+  <circle cx="448" cy="288" r="31" fill="#d77d43"/>
+  <circle cx="478" cy="118" r="25" fill="#f0d47a"/>
+</svg>

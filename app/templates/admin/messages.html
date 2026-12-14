@@ -1,0 +1,44 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Contact messages | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="admin-page">
+    <div class="admin-page-heading">
+        <div>
+            <p class="eyebrow">Customer support</p>
+            <h1>Contact messages</h1>
+            <p>{{ unread_count }} unread message{% if unread_count != 1 %}s{% endif %}. Select a sender email to reply using your email app.</p>
+        </div>
+    </div>
+
+    {% if messages %}
+        <div class="message-list">
+            {% for message in messages %}
+                <article class="admin-message {% if not message.is_read %}admin-message-unread{% endif %}">
+                    <div class="admin-message-heading">
+                        <div>
+                            <span class="status-badge {% if message.is_read %}message-read{% else %}message-unread{% endif %}">
+                                {{ "Read" if message.is_read else "Unread" }}
+                            </span>
+                            <h2>{{ message.subject }}</h2>
+                            <p>
+                                {{ message.name }} ·
+                                <a href="mailto:{{ message.email }}">{{ message.email }}</a>
+                            </p>
+                        </div>
+                        <time datetime="{{ message.created_at.isoformat() }}">{{ message.created_at.strftime("%d %b %Y, %I:%M %p") }}</time>
+                    </div>
+                    <p class="admin-message-body">{{ message.message }}</p>
+                    <form method="post" action="{{ url_for('admin.toggle_message_status', message_id=message.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="admin-action-button" type="submit">Mark as {{ "unread" if message.is_read else "read" }}</button>
+                    </form>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state"><h2>No contact messages yet</h2><p>Messages submitted through the website will appear here.</p></div>
+    {% endif %}
+</section>
+{% endblock %}

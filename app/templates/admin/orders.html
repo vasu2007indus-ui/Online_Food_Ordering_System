@@ -1,0 +1,59 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage orders | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="admin-page">
+    <div class="admin-page-heading">
+        <div>
+            <p class="eyebrow">Order processing</p>
+            <h1>Orders</h1>
+            <p>Review customer orders and update their current status.</p>
+        </div>
+    </div>
+
+    <form class="admin-search admin-order-search" method="get" action="{{ url_for('admin.order_list') }}">
+        <label class="sr-only" for="order-search">Search orders</label>
+        <input id="order-search" type="search" name="q" value="{{ search_query }}" placeholder="Order number, customer, or email">
+        <label class="sr-only" for="order-status-filter">Filter by status</label>
+        <select id="order-status-filter" name="status">
+            <option value="">All statuses</option>
+            {% for status in statuses %}
+                <option value="{{ status }}" {% if active_status == status %}selected{% endif %}>{{ status }}</option>
+            {% endfor %}
+        </select>
+        <button class="button button-secondary" type="submit">Filter</button>
+    </form>
+
+    {% if orders %}
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Order</th>
+                        <th scope="col">Customer</th>
+                        <th scope="col">Placed</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Total</th>
+                        <th scope="col">Payment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td><a href="{{ url_for('admin.order_detail', order_id=order.id) }}">{{ order.order_number }}</a></td>
+                            <td><strong>{{ order.user.full_name }}</strong><small>{{ order.user.email }}</small></td>
+                            <td>{{ order.created_at.strftime("%d %b %Y") }}</td>
+                            <td><span class="status-badge status-{{ order.status|lower|replace(' ', '-') }}">{{ order.status }}</span></td>
+                            <td>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(order.total_amount) }}</td>
+                            <td>{{ order.payment.status if order.payment else "Not recorded" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state"><h2>No orders found</h2><p>Orders will appear here after customers check out.</p></div>
+    {% endif %}
+</section>
+{% endblock %}

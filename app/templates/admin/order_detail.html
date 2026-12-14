@@ -1,0 +1,49 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Order {{ order.order_number }} | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="admin-page">
+    <a class="back-link" href="{{ url_for('admin.order_list') }}">&larr; Back to orders</a>
+    <div class="admin-page-heading">
+        <div>
+            <p class="eyebrow">Order details</p>
+            <h1>{{ order.order_number }}</h1>
+            <p>Placed {{ order.created_at.strftime("%d %b %Y, %I:%M %p") }}</p>
+        </div>
+        <span class="status-badge status-{{ order.status|lower|replace(' ', '-') }}">{{ order.status }}</span>
+    </div>
+
+    <div class="admin-detail-grid">
+        <section class="admin-detail-card">
+            <h2>Order items</h2>
+            {% for item in order.details %}
+                <div class="order-line">
+                    <span>{{ item.food_name }} × {{ item.quantity }}</span>
+                    <strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(item.unit_price * item.quantity) }}</strong>
+                </div>
+            {% endfor %}
+            <div class="order-line"><span>Subtotal</span><strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(order.subtotal) }}</strong></div>
+            <div class="order-line"><span>Delivery fee</span><strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(order.delivery_fee) }}</strong></div>
+            <div class="order-line order-total"><span>Total</span><strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(order.total_amount) }}</strong></div>
+        </section>
+        <aside class="admin-detail-card">
+            <h2>Customer and delivery</h2>
+            <p><strong>Customer</strong><br><a href="{{ url_for('admin.customer_detail', customer_id=order.user.id) }}">{{ order.user.full_name }}</a></p>
+            <p><strong>Email</strong><br>{{ order.user.email }}</p>
+            <p><strong>Delivery phone</strong><br>{{ order.delivery_phone }}</p>
+            <p><strong>Delivery address</strong><br>{{ order.delivery_address }}</p>
+            <p><strong>Payment</strong><br>{{ order.payment.method if order.payment else "Not recorded" }} · {{ order.payment.status if order.payment else "" }}</p>
+        </aside>
+    </div>
+
+    <section class="admin-detail-card order-status-editor">
+        <h2>Update order status</h2>
+        <form class="admin-status-form" method="post" action="{{ url_for('admin.update_order_status', order_id=order.id) }}">
+            {{ status_form.hidden_tag() }}
+            {{ status_form.status() }}
+            {{ status_form.submit(class="button button-primary") }}
+        </form>
+    </section>
+</section>
+{% endblock %}

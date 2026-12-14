@@ -1,0 +1,33 @@
+<article class="food-card">
+    <a class="food-card-image-link" href="{{ url_for('main.food_detail', food_id=food.id) }}">
+        {% if food.image_url and food.image_url.startswith("http") %}
+            {% set image_src = food.image_url %}
+        {% else %}
+            {% set image_src = url_for('static', filename=food.image_url or 'images/food-default.svg') %}
+        {% endif %}
+        <img class="food-card-image" src="{{ image_src }}" alt="{{ food.name }}" loading="lazy">
+    </a>
+    <div class="food-card-content">
+        <div class="food-tags">
+            {% for category in food.categories[:2] %}
+                <a class="food-tag" href="{{ url_for('main.menu', category=category.slug) }}">{{ category.name }}</a>
+            {% endfor %}
+        </div>
+        <h3><a href="{{ url_for('main.food_detail', food_id=food.id) }}">{{ food.name }}</a></h3>
+        <p class="food-description">{{ food.description }}</p>
+        <div class="food-card-footer">
+            <strong class="food-price">{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(food.price) }}</strong>
+            <a class="details-link" href="{{ url_for('main.food_detail', food_id=food.id) }}">View details</a>
+        </div>
+        {% if current_user.is_authenticated %}
+            <form class="cart-add-form" method="post" action="{{ url_for('cart.add_to_cart', food_id=food.id) }}">
+                {{ cart_quantity_form.hidden_tag() }}
+                <label class="sr-only" for="add-quantity-{{ food.id }}">Quantity for {{ food.name }}</label>
+                {{ cart_quantity_form.quantity(id="add-quantity-" ~ food.id, min=1, max=100, step=1) }}
+                <button class="button button-primary" type="submit">Add to cart</button>
+            </form>
+        {% else %}
+            <a class="button button-secondary cart-sign-in" href="{{ url_for('auth.login') }}">Sign in to add</a>
+        {% endif %}
+    </div>
+</article>

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Food menu | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="content-wrap page-section">
+    <div class="page-heading">
+        <p class="eyebrow">Made fresh for you</p>
+        <h1>Our menu</h1>
+        <p>Search for a dish or narrow the menu by category.</p>
+    </div>
+
+    <form class="menu-search" method="get" action="{{ url_for('main.menu') }}">
+        <label class="sr-only" for="menu-search">Search dishes</label>
+        <input id="menu-search" type="search" name="q" value="{{ search_query }}" placeholder="Try “dosa” or “dessert”">
+        <label class="sr-only" for="menu-category">Filter by category</label>
+        <select id="menu-category" name="category">
+            <option value="">All categories</option>
+            {% for category in categories %}
+                <option value="{{ category.slug }}" {% if active_category and active_category.id == category.id %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+        <button class="button button-primary" type="submit">Search</button>
+    </form>
+
+    <nav class="category-chips" aria-label="Filter menu by category">
+        <a class="category-chip {% if not active_category %}is-active{% endif %}" href="{{ url_for('main.menu', q=search_query or None) }}">All dishes</a>
+        {% for category in categories %}
+            <a class="category-chip {% if active_category and active_category.id == category.id %}is-active{% endif %}"
+               href="{{ url_for('main.menu', category=category.slug, q=search_query or None) }}">
+                {{ category.name }}
+            </a>
+        {% endfor %}
+    </nav>
+
+    {% if active_category %}
+        <h2 class="results-heading">{{ active_category.name }}</h2>
+    {% elif search_query %}
+        <h2 class="results-heading">Search results for “{{ search_query }}”</h2>
+    {% endif %}
+
+    {% if food_items %}
+        <div class="food-grid">
+            {% for food in food_items %}
+                {% include "_food_card.html" %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>No dishes found</h2>
+            <p>Try a different search or choose another category.</p>
+            <a class="button button-secondary" href="{{ url_for('main.menu') }}">Clear filters</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

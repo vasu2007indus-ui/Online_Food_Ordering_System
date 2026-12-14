@@ -1,0 +1,36 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ "Edit" if category else "Add" }} category | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="admin-page">
+    <div class="admin-page-heading">
+        <div>
+            <p class="eyebrow">Menu organization</p>
+            <h1>{{ "Edit category" if category else "Add category" }}</h1>
+            <p>The category URL is generated from its name.</p>
+        </div>
+        <a class="button button-secondary" href="{{ url_for('admin.category_list') }}">Back to categories</a>
+    </div>
+
+    <div class="admin-form-card">
+        <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="form-field">
+                {{ form.name.label }}
+                {{ form.name(placeholder="e.g. Late Night") }}
+                {% for error in form.name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.description.label }}
+                {{ form.description(rows=4, placeholder="Optional description for this category") }}
+                {% for error in form.description.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="admin-form-actions">
+                {{ form.submit(class="button button-primary") }}
+                <a class="button button-secondary" href="{{ url_for('admin.category_list') }}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="title">
+  <title id="title">Illustration of paneer tikka with vegetables</title>
+  <rect width="600" height="400" fill="#f1e7d6"/>
+  <circle cx="300" cy="204" r="166" fill="#fffdf8"/>
+  <circle cx="300" cy="204" r="132" fill="#dce8c8"/>
+  <path d="M179 143h66v62h-66zM264 111h68v63h-68zM354 157h65v64h-65zM216 233h66v63h-66zM314 238h69v65h-69z" rx="12" fill="#db853d" stroke="#b75b27" stroke-width="7"/>
+  <circle cx="260" cy="211" r="20" fill="#d44f36"/>
+  <circle cx="356" cy="205" r="19" fill="#ecc34e"/>
+  <path d="M180 94q33-38 62-4M375 293q31 30 55-2" fill="none" stroke="#698a4c" stroke-width="14" stroke-linecap="round"/>
+</svg>

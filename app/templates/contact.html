@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Contact us | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="contact-page content-wrap">
+    <div class="contact-intro">
+        <p class="eyebrow">We are listening</p>
+        <h1>How can we help?</h1>
+        <p>Send a note about an order, the menu, or anything else. Your message is saved securely for the restaurant team to review.</p>
+        <p class="contact-note">For an order update, include your order number in the message.</p>
+    </div>
+    <div class="contact-form-card">
+        <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="form-field">
+                {{ form.name.label }}
+                {{ form.name(autocomplete="name", placeholder="Your name") }}
+                {% for error in form.name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.email.label }}
+                {{ form.email(autocomplete="email", placeholder="you@example.com") }}
+                {% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.subject.label }}
+                {{ form.subject(placeholder="What is this about?") }}
+                {% for error in form.subject.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.message.label }}
+                {{ form.message(rows="6", placeholder="Write your message (10 to 5000 characters)") }}
+                {% for error in form.message.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            {{ form.submit(class="button button-primary button-full") }}
+        </form>
+    </div>
+</section>
+{% endblock %}

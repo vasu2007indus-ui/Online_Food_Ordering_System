@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{{ food.name }} | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="content-wrap page-section">
+    <a class="back-link" href="{{ url_for('main.menu') }}">&larr; Back to menu</a>
+    <article class="food-detail">
+        <div class="food-detail-image-wrap">
+            {% if food.image_url and food.image_url.startswith("http") %}
+                {% set image_src = food.image_url %}
+            {% else %}
+                {% set image_src = url_for('static', filename=food.image_url or 'images/food-default.svg') %}
+            {% endif %}
+            <img class="food-detail-image" src="{{ image_src }}" alt="{{ food.name }}">
+        </div>
+        <div class="food-detail-copy">
+            <div class="food-tags">
+                {% for category in food.categories %}
+                    <a class="food-tag" href="{{ url_for('main.menu', category=category.slug) }}">{{ category.name }}</a>
+                {% endfor %}
+            </div>
+            <h1>{{ food.name }}</h1>
+            <p class="food-detail-description">{{ food.description }}</p>
+            <p class="food-detail-price">{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(food.price) }}</p>
+            <p class="availability"><span aria-hidden="true"></span> Available to order</p>
+            {% if current_user.is_authenticated %}
+                <form class="cart-add-form detail-add-form" method="post" action="{{ url_for('cart.add_to_cart', food_id=food.id) }}">
+                    {{ cart_quantity_form.hidden_tag() }}
+                    <label for="detail-quantity">Quantity</label>
+                    {{ cart_quantity_form.quantity(id="detail-quantity", min=1, max=100, step=1) }}
+                    <button class="button button-primary" type="submit">Add to cart</button>
+                </form>
+            {% else %}
+                <a class="button button-primary" href="{{ url_for('auth.login') }}">Sign in to add this dish</a>
+            {% endif %}
+            <a class="back-link detail-back-link" href="{{ url_for('main.menu') }}">Continue browsing</a>
+        </div>
+    </article>
+</section>
+{% endblock %}

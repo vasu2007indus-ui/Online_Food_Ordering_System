@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Saffron & Sage | Online food ordering{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Good food, made easy</p>
+        <h1>A little something delicious is just around the corner.</h1>
+        <p class="hero-description">
+            Find a new favorite from our freshly prepared menu. Search by dish
+            or browse the categories to see what sounds good.
+        </p>
+        <div class="hero-actions">
+            <a class="button button-primary" href="{{ url_for('main.menu') }}">Explore the menu</a>
+            <a class="button button-secondary" href="{{ url_for('main.categories') }}">Browse categories</a>
+        </div>
+        {% if current_user.is_authenticated %}
+            <p class="signed-in">Welcome back, {{ current_user.full_name }}.</p>
+        {% else %}
+            <p class="form-switch">New here? <a href="{{ url_for('auth.register') }}">Create your account</a> or <a href="{{ url_for('auth.login') }}">sign in</a>.</p>
+        {% endif %}
+    </div>
+    <div class="hero-art" role="img" aria-label="Illustration of a meal with fresh vegetables">
+        <span class="plate plate-one"></span>
+        <span class="plate plate-two"></span>
+        <span class="leaf leaf-one"></span>
+        <span class="leaf leaf-two"></span>
+        <span class="tomato"></span>
+    </div>
+</section>
+
+<nav class="category-chips home-category-chips content-wrap" aria-label="Browse food categories">
+    {% for category in categories %}
+        <a class="category-chip" href="{{ url_for('main.menu', category=category.slug) }}">{{ category.name }}</a>
+    {% endfor %}
+</nav>
+
+<section class="home-featured content-wrap">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">From our kitchen</p>
+            <h2>Customer favorites</h2>
+        </div>
+        <a href="{{ url_for('main.menu') }}">View full menu <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    {% if featured_items %}
+        <div class="food-grid food-grid-featured">
+            {% for food in featured_items %}
+                {% include "_food_card.html" %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty-state">There are no available dishes right now. Please check back soon.</p>
+    {% endif %}
+</section>
+{% endblock %}

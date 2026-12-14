@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="title">
+  <title id="title">Illustration of a freshly prepared dish</title>
+  <rect width="600" height="400" fill="#f4eadb"/>
+  <ellipse cx="300" cy="214" rx="220" ry="148" fill="#fffdf8"/>
+  <ellipse cx="300" cy="214" rx="184" ry="118" fill="#dfe8d6"/>
+  <circle cx="258" cy="190" r="44" fill="#d99137"/>
+  <circle cx="344" cy="236" r="48" fill="#d9683f"/>
+  <circle cx="365" cy="162" r="31" fill="#85a65b"/>
+  <circle cx="222" cy="255" r="26" fill="#f0d47a"/>
+  <path d="M239 132c18-35 47-42 68-22-9 29-34 47-68 22Zm116 141c18-36 47-43 68-23-9 30-34 48-68 23Z" fill="#6d8b54"/>
+</svg>

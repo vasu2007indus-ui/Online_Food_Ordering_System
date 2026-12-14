@@ -1,0 +1,53 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ "Edit" if food else "Add" }} food | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="admin-page">
+    <div class="admin-page-heading">
+        <div>
+            <p class="eyebrow">Menu catalog</p>
+            <h1>{{ "Edit food item" if food else "Add food item" }}</h1>
+            <p>Use an HTTPS image URL or put an image in <code>app/static/images</code>.</p>
+        </div>
+        <a class="button button-secondary" href="{{ url_for('admin.food_list') }}">Back to food items</a>
+    </div>
+
+    <div class="admin-form-card">
+        <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="form-field">
+                {{ form.name.label }}
+                {{ form.name(placeholder="e.g. Paneer Tikka Bowl") }}
+                {% for error in form.name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.description.label }}
+                {{ form.description(rows=4, placeholder="Describe the dish and its ingredients") }}
+                {% for error in form.description.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.price.label }}
+                {{ form.price(min="0", step="0.01", inputmode="decimal") }}
+                {% for error in form.price.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.image_url.label }}
+                {{ form.image_url(placeholder="images/dish.jpg or https://example.com/dish.jpg") }}
+                {% for error in form.image_url.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.category_ids.label }}
+                {{ form.category_ids(size=6, class="admin-multi-select") }}
+                <span class="form-help">Hold Ctrl (Windows) while clicking to select multiple categories.</span>
+                {% for error in form.category_ids.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <label class="admin-checkbox">{{ form.is_available() }} Available for ordering</label>
+            <div class="admin-form-actions">
+                {{ form.submit(class="button button-primary") }}
+                <a class="button button-secondary" href="{{ url_for('admin.food_list') }}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

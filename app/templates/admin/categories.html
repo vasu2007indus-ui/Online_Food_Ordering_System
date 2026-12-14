@@ -1,0 +1,55 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage categories | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="admin-page">
+    <div class="admin-page-heading">
+        <div>
+            <p class="eyebrow">Menu organization</p>
+            <h1>Categories</h1>
+            <p>Group dishes so customers can browse the menu easily.</p>
+        </div>
+        <a class="button button-primary" href="{{ url_for('admin.create_category') }}">Add category</a>
+    </div>
+
+    {% if categories %}
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Category</th>
+                        <th scope="col">Description</th>
+                        <th scope="col">Food items</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category in categories %}
+                        <tr>
+                            <td><strong>{{ category.name }}</strong><small>/{{ category.slug }}</small></td>
+                            <td>{{ category.description or "—" }}</td>
+                            <td>{{ category.food_items|length }}</td>
+                            <td>
+                                <div class="admin-row-actions">
+                                    <a href="{{ url_for('admin.edit_category', category_id=category.id) }}">Edit</a>
+                                    <form method="post" action="{{ url_for('admin.delete_category', category_id=category.id) }}" onsubmit="return confirm('Delete this category? Dishes will remain but lose this category.')">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button class="admin-delete-button" type="submit">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>No categories found</h2>
+            <p>Create a category before adding food items.</p>
+            <a class="button button-primary" href="{{ url_for('admin.create_category') }}">Add category</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Admin sign in | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card">
+        <p class="eyebrow">Admin portal</p>
+        <h1>Admin sign in</h1>
+        <p class="muted">Admin accounts are created from the project terminal.</p>
+        <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="form-field">
+                {{ form.email.label }}
+                {{ form.email(autocomplete="username", placeholder="admin@example.com") }}
+                {% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.password.label }}
+                {{ form.password(autocomplete="current-password", placeholder="Admin password") }}
+                {% for error in form.password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <label class="remember-row">{{ form.remember_me() }} Remember me</label>
+            {{ form.submit(value="Sign in to admin", class="button button-primary button-full") }}
+        </form>
+        <p class="form-switch"><a href="{{ url_for('main.index') }}">Return to customer website</a></p>
+    </div>
+</section>
+{% endblock %}

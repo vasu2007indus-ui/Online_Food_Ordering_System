@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Create account | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card">
+        <p class="eyebrow">Join us</p>
+        <h1>Create your account</h1>
+        <p class="muted">Save your details and get ready to order.</p>
+        <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+
+            <div class="form-field">
+                {{ form.full_name.label }}
+                {{ form.full_name(autocomplete="name", placeholder="Your full name") }}
+                {% for error in form.full_name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.email.label }}
+                {{ form.email(autocomplete="email", placeholder="you@example.com") }}
+                {% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.password.label }}
+                {{ form.password(autocomplete="new-password", placeholder="At least 8 characters") }}
+                {% for error in form.password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.confirm_password.label }}
+                {{ form.confirm_password(autocomplete="new-password", placeholder="Enter your password again") }}
+                {% for error in form.confirm_password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+
+            {{ form.submit(class="button button-primary button-full") }}
+        </form>
+        <p class="form-switch">Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+    </div>
+</section>
+{% endblock %}

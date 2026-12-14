@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Track order {{ order.order_number }} | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="content-wrap page-section">
+    <a class="back-link" href="{{ url_for('orders.order_history') }}">&larr; Back to my orders</a>
+    <div class="order-detail-heading">
+        <div>
+            <p class="eyebrow">Order tracking</p>
+            <h1>{{ order.order_number }}</h1>
+            <p class="order-date">Placed {{ order.created_at.strftime("%d %b %Y, %I:%M %p") }}</p>
+        </div>
+        <span class="status-badge status-{{ order.status|lower|replace(' ', '-') }}">{{ order.status }}</span>
+    </div>
+
+    {% if order.status == "Cancelled" %}
+        <div class="cancelled-notice">This order has been cancelled.</div>
+    {% else %}
+        {% set order_stages = ["Pending", "Confirmed", "Preparing", "Out for Delivery", "Delivered"] %}
+        {% set active_stage = order_stages.index(order.status) %}
+        <ol class="order-progress" aria-label="Order progress">
+            {% for stage in order_stages %}
+                <li class="{% if loop.index0 <= active_stage %}is-complete{% endif %}" {% if stage == order.status %}aria-current="step"{% endif %}>
+                    <span class="progress-dot"></span>
+                    <span>{{ stage }}</span>
+                </li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+
+    <div class="order-detail-grid">
+        <section class="order-section">
+            <h2>Items</h2>
+            {% for item in order.details %}
+                <div class="order-line">
+                    <span>{{ item.food_name }} × {{ item.quantity }}</span>
+                    <strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(item.unit_price * item.quantity) }}</strong>
+                </div>
+            {% endfor %}
+            <div class="order-line">
+                <span>Subtotal</span>
+                <strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(order.subtotal) }}</strong>
+            </div>
+            <div class="order-line">
+                <span>Delivery fee</span>
+                <strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(order.delivery_fee) }}</strong>
+            </div>
+            <div class="order-line order-total">
+                <span>Total</span>
+                <strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(order.total_amount) }}</strong>
+            </div>
+        </section>
+
+        <aside class="order-section">
+            <h2>Delivery and payment</h2>
+            <p><strong>Deliver to</strong><br>{{ order.delivery_address }}</p>
+            <p><strong>Phone</strong><br>{{ order.delivery_phone }}</p>
+            <p><strong>Payment method</strong><br>{{ order.payment.method }}</p>
+            <p><strong>Payment status</strong><br>{{ order.payment.status }}</p>
+        </aside>
+    </div>
+</section>
+{% endblock %}

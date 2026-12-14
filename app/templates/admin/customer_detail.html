@@ -1,0 +1,42 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Customer details | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="admin-page">
+    <a class="back-link" href="{{ url_for('admin.customer_list') }}">&larr; Back to customers</a>
+    <div class="admin-page-heading">
+        <div>
+            <p class="eyebrow">Customer account</p>
+            <h1>{{ customer.full_name }}</h1>
+            <p>{{ customer.email }}</p>
+        </div>
+        <span class="availability-label {% if customer.is_active %}is-available{% else %}is-unavailable{% endif %}">
+            {{ "Active" if customer.is_active else "Deactivated" }}
+        </span>
+    </div>
+
+    <div class="admin-detail-grid">
+        <section class="admin-detail-card">
+            <h2>Contact details</h2>
+            <p><strong>Email</strong><br>{{ customer.email }}</p>
+            <p><strong>Phone</strong><br>{{ customer.phone or "Not provided" }}</p>
+            <p><strong>Saved address</strong><br>{{ customer.address or "Not provided" }}</p>
+            <p><strong>Joined</strong><br>{{ customer.created_at.strftime("%d %b %Y") }}</p>
+        </section>
+        <section class="admin-detail-card">
+            <h2>Recent orders</h2>
+            {% if orders %}
+                {% for order in orders[:5] %}
+                    <a class="customer-order-link" href="{{ url_for('admin.order_detail', order_id=order.id) }}">
+                        <span>{{ order.order_number }}<small>{{ order.created_at.strftime("%d %b %Y") }}</small></span>
+                        <span class="status-badge status-{{ order.status|lower|replace(' ', '-') }}">{{ order.status }}</span>
+                    </a>
+                {% endfor %}
+            {% else %}
+                <p class="muted">This customer has not placed an order.</p>
+            {% endif %}
+        </section>
+    </div>
+</section>
+{% endblock %}

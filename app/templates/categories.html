@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Food categories | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="content-wrap page-section">
+    <div class="page-heading">
+        <p class="eyebrow">Find your kind of delicious</p>
+        <h1>Browse categories</h1>
+        <p>Choose a category to see the dishes available in it.</p>
+    </div>
+
+    <div class="category-grid">
+        {% for category in categories %}
+            <a class="category-card" href="{{ url_for('main.menu', category=category.slug) }}">
+                <span class="category-card-icon" aria-hidden="true">{{ loop.index|string }}</span>
+                <span class="category-card-name">{{ category.name }}</span>
+                <span class="category-card-link">Explore dishes <span aria-hidden="true">&rarr;</span></span>
+            </a>
+        {% else %}
+            <p class="empty-state">No categories are available right now.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout | Saffron & Sage{% endblock %}
+
+{% block content %}
+<section class="content-wrap page-section">
+    <div class="page-heading">
+        <p class="eyebrow">Almost there</p>
+        <h1>Checkout</h1>
+        <p>Confirm where to deliver your order. Payment is due on delivery.</p>
+    </div>
+
+    <div class="checkout-layout">
+        <section class="checkout-card">
+            <h2>Delivery details</h2>
+            <form method="post" novalidate>
+                {{ form.hidden_tag() }}
+
+                <div class="form-field">
+                    {{ form.delivery_address.label }}
+                    {{ form.delivery_address(rows=4, autocomplete="street-address", placeholder="House number, street, area, city and postal code") }}
+                    {% for error in form.delivery_address.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="form-field">
+                    {{ form.delivery_phone.label }}
+                    {{ form.delivery_phone(autocomplete="tel", inputmode="tel", placeholder="+91 98765 43210") }}
+                    {% for error in form.delivery_phone.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="payment-choice">
+                    <span class="payment-icon" aria-hidden="true">COD</span>
+                    <div>
+                        <strong>Cash on Delivery</strong>
+                        <p>Pay {{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(total_amount) }} when your order arrives.</p>
+                    </div>
+                </div>
+                {{ form.submit(class="button button-primary button-full") }}
+            </form>
+        </section>
+
+        <aside class="checkout-summary">
+            <h2>Your order</h2>
+            {% for item in cart_items %}
+                <div class="checkout-line">
+                    <span>{{ item.food_item.name }} <span class="quantity-multiplier">× {{ item.quantity }}</span></span>
+                    <strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(item.food_item.price * item.quantity) }}</strong>
+                </div>
+            {% endfor %}
+            <div class="checkout-line">
+                <span>Subtotal</span>
+                <strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(subtotal) }}</strong>
+            </div>
+            <div class="checkout-line">
+                <span>Delivery fee</span>
+                <strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(delivery_fee) }}</strong>
+            </div>
+            <div class="checkout-line checkout-total">
+                <span>Total</span>
+                <strong>{{ config.CURRENCY_SYMBOL }} {{ "{:,.2f}".format(total_amount) }}</strong>
+            </div>
+            <a class="back-link" href="{{ url_for('cart.view_cart') }}">Back to cart</a>
+        </aside>
+    </div>
+</section>
+{% endblock %}
